@@ -44,7 +44,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+      - name: Use upstream submodules
+        run: |
+          git config -f .gitmodules submodule.postgres-pglite.url https://github.com/electric-sql/postgres-pglite.git
+          git submodule sync --recursive
+          git submodule update --init --recursive
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -214,7 +219,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: false
+      - name: Use upstream submodules
+        run: |
+          git config -f .gitmodules submodule.postgres-pglite.url https://github.com/electric-sql/postgres-pglite.git
+          git submodule sync --recursive
+          git submodule update --init --recursive
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
